@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>5S Management Dashboard</title>
+
+<!-- Tailwind CDN -->
+<script src="https://cdn.tailwindcss.com"></script>
+
+<!-- Chart.js CDN -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<!-- New Slider Style -->
+<style>
+.slider-box {
+  position: relative;
+  width: 100%;
+  height: 260px;
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+.slides {
+  display: flex;
+  transition: transform 0.7s ease-in-out;
+  width: 100%;
+}
+
+.slide {
+  min-width: 100%;
+  height: 260px;
+}
+
+.slide img {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+}
+
+/* Dots */
+.dots {
+  position: absolute;
+  bottom: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  background: white;
+  border-radius: 50%;
+  opacity: 0.5;
+  cursor: pointer;
+}
+
+.dot.active {
+  opacity: 1;
+}
+</style>
+
+</head>
+
+<body class="bg-gray-100">
+
+<!-- Sidebar -->
+<div class="flex">
+
+<div class="w-64 bg-green-700 min-h-screen text-white p-5">
+    <h2 class="text-2xl font-bold mb-6">5S Management</h2>
+
+    <ul class="space-y-4">
+        <li><a href="dashboard.html" class="hover:bg-green-600 p-2 block rounded">Dashboard</a></li>
+        <li><a href="reports.html" class="hover:bg-green-600 p-2 block rounded">Reports</a></li>
+        <li><a href="blocks.html" class="hover:bg-green-600 p-2 block rounded">Blocks</a></li>
+        <li><a href="settings.html" class="hover:bg-green-600 p-2 block rounded">Settings</a></li>
+        <li><a href="logout.html" class="hover:bg-green-600 p-2 block rounded">Logout</a></li>
+    </ul>
+</div>
+
+<!-- Main Content -->
+<div class="flex-1 p-6">
+
+    <div class="flex justify-between items-center mb-6">
+        <h1 class="text-3xl font-bold">Dashboard</h1>
+        <button class="px-4 py-2 bg-green-600 text-white rounded hover:bg-green-700">Login</button>
+    </div>
+
+    <!-- ⭐ New Slider ⭐ -->
+    <div class="slider-box mb-6">
+      <div class="slides" id="slider">
+          <div class="slide"><img src="https://source.unsplash.com/random/1200x400?office"></div>
+          <div class="slide"><img src="https://source.unsplash.com/random/1200x401?factory"></div>
+          <div class="slide"><img src="https://source.unsplash.com/random/1200x402?workplace"></div>
+      </div>
+
+      <div class="dots">
+        <div class="dot active" onclick="goToSlide(0)"></div>
+        <div class="dot" onclick="goToSlide(1)"></div>
+        <div class="dot" onclick="goToSlide(2)"></div>
+      </div>
+    </div>
+
+    <!-- Stats Boxes -->
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+
+        <div class="bg-white p-4 shadow rounded">
+            <p class="text-gray-500">Total Blocks</p>
+            <h2 class="text-2xl font-bold">10</h2>
+        </div>
+
+        <div class="bg-white p-4 shadow rounded">
+            <p class="text-gray-500">Total Audits</p>
+            <h2 class="text-2xl font-bold">1,142</h2>
+        </div>
+
+        <div class="bg-white p-4 shadow rounded">
+            <p class="text-gray-500">Completed Audits</p>
+            <h2 class="text-2xl font-bold">934</h2>
+        </div>
+
+        <div class="bg-white p-4 shadow rounded">
+            <p class="text-gray-500">Overall 5S Score</p>
+            <h2 class="text-2xl font-bold text-green-600">86%</h2>
+        </div>
+    </div>
+
+    <!-- Charts -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+        <div class="bg-white p-4 shadow rounded">
+            <h3 class="text-xl font-bold mb-3">Block Ratings</h3>
+            <canvas id="blockChart"></canvas>
+        </div>
+
+        <div class="bg-white p-4 shadow rounded">
+            <h3 class="text-xl font-bold mb-3">Department Audit Levels</h3>
+            <canvas id="deptPie"></canvas>
+        </div>
+    </div>
+
+    <!-- Awards + Leaderboard -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-6">
+
+        <div class="bg-white p-4 shadow rounded">
+            <h3 class="text-xl font-bold mb-3">🏆 Awards</h3>
+            <ul class="space-y-3">
+                <li class="p-3 bg-green-100 rounded">⭐ Best Block: <b>Block A</b> – 95%</li>
+                <li class="p-3 bg-yellow-100 rounded">⭐ Most Improved: <b>Block F</b> – +12%</li>
+                <li class="p-3 bg-blue-100 rounded">⭐ Cleanliness Award: <b>Block C</b></li>
+            </ul>
+        </div>
+
+        <div class="bg-white p-4 shadow rounded">
+            <h3 class="text-xl font-bold mb-3">⭐ Leaderboard</h3>
+            <ul class="space-y-3">
+                <li class="flex justify-between p-3 bg-gray-100 rounded"><span>Block A</span><span>⭐⭐⭐⭐⭐</span></li>
+                <li class="flex justify-between p-3 bg-gray-100 rounded"><span>Block C</span><span>⭐⭐⭐⭐</span></li>
+                <li class="flex justify-between p-3 bg-gray-100 rounded"><span>Block D</span><span>⭐⭐⭐</span></li>
+            </ul>
+        </div>
+
+    </div>
+
+</div>
+</div>
+
+<!-- Slide JS -->
+<script>
+let index = 0;
+function showSlide() {
+    const slider = document.getElementById("slider");
+    const dots = document.querySelectorAll(".dot");
+
+    slider.style.transform = `translateX(-${index * 100}%)`;
+
+    dots.forEach((dot, i) => dot.classList.toggle("active", i === index));
+
+    index = (index + 1) % 3;
+}
+setInterval(showSlide, 3000);
+
+function goToSlide(i) {
+    index = i;
+    showSlide();
+}
+</script>
+
+<!-- Charts JS -->
+<script>
+// Bar Chart
+new Chart(document.getElementById("blockChart"), {
+    type: 'bar',
+    data: {
+        labels: ["Block A", "Block B", "Block C", "Block D", "Block E"],
+        datasets: [{
+            label: "Ratings",
+            data: [95, 88, 92, 75, 80],
+            backgroundColor: ["#34D399", "#10B981", "#059669", "#6EE7B7", "#A7F3D0"]
+        }]
+    }
+});
+
+// Pie Chart
+new Chart(document.getElementById("deptPie"), {
+    type: 'pie',
+    data: {
+        labels: ["Production", "Maintenance", "Quality", "Logistics"],
+        datasets: [{
+            data: [90, 85, 92, 78],
+            backgroundColor: ["#10B981", "#34D399", "#6EE7B7", "#F59E0B"]
+        }]
+    }
+});
+</script>
+
+</body>
+</html>

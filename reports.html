@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>5S Reports</title>
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100" id="pageBody">
+
+<div class="p-6">
+    <div class="flex justify-between items-center mb-6">
+        <h1 class="text-3xl font-bold">Reports</h1>
+
+        <a href="settings.html" class="px-4 py-2 bg-blue-600 text-white rounded-lg">
+            Settings
+        </a>
+    </div>
+
+    <!-- Search -->
+    <input type="text" id="searchBlock" placeholder="Search Block..." 
+           class="w-full p-2 mb-4 border rounded">
+
+    <!-- Report Table -->
+    <div class="bg-white shadow p-4 rounded">
+        <table class="w-full border">
+            <thead>
+                <tr class="bg-gray-200 text-left">
+                    <th class="p-2">Block Name</th>
+                    <th class="p-2">Department</th>
+                    <th class="p-2">Score</th>
+                    <th class="p-2">Auditor</th>
+                    <th class="p-2">Completion %</th>
+                    <th class="p-2">Award</th>
+                </tr>
+            </thead>
+
+            <tbody id="reportTable">
+                <tr class="border-b hover:bg-gray-100">
+                    <td class="p-2">Block A</td>
+                    <td class="p-2">Production</td>
+                    <td class="p-2 font-bold text-green-600">95%</td>
+                    <td class="p-2">Ananya</td>
+                    <td class="p-2">100%</td>
+                    <td class="p-2">🏆 Best Block</td>
+                </tr>
+
+                <tr class="border-b hover:bg-gray-100">
+                    <td class="p-2">Block C</td>
+                    <td class="p-2">Quality</td>
+                    <td class="p-2">92%</td>
+                    <td class="p-2">Rahul</td>
+                    <td class="p-2">96%</td>
+                    <td class="p-2">⭐ Cleanliness Award</td>
+                </tr>
+
+                <tr class="border-b hover:bg-gray-100">
+                    <td class="p-2">Block F</td>
+                    <td class="p-2">Maintenance</td>
+                    <td class="p-2">82%</td>
+                    <td class="p-2">Yash</td>
+                    <td class="p-2">88%</td>
+                    <td class="p-2">⬆ Most Improved</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Feedback List -->
+    <h2 class="text-xl font-bold mt-6 mb-2">Feedback Summary</h2>
+
+    <div class="space-y-2">
+        <div class="p-3 bg-gray-100 rounded">✔ Block A maintained excellent 5S standards.</div>
+        <div class="p-3 bg-gray-100 rounded">✔ Block D needs improvement in tool arrangement.</div>
+        <div class="p-3 bg-gray-100 rounded">✔ Quality area has best visual cleanliness.</div>
+    </div>
+
+    <!-- Back -->
+    <a href="dashboard.html" 
+       class="mt-6 inline-block px-4 py-2 bg-green-600 text-white rounded">
+        Back to Dashboard
+    </a>
+</div>
+
+<script>
+// Search Filter
+document.getElementById("searchBlock").addEventListener("keyup", function () {
+    let filter = this.value.toUpperCase();
+    let rows = document.querySelectorAll("#reportTable tr");
+
+    rows.forEach(row => {
+        let td = row.getElementsByTagName("td")[0];
+        row.style.display = td.innerHTML.toUpperCase().includes(filter) ? "" : "none";
+    });
+});
+</script>
+
+</body>
+</html>

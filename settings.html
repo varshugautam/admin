@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Settings</title>
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="p-6 bg-gray-100" id="body">
+
+<h1 class="text-3xl font-bold mb-4">Settings</h1>
+
+<!-- Day / Night Mode -->
+<h2 class="text-xl font-bold mb-2">Theme Mode</h2>
+
+<div class="flex gap-4 mb-6">
+    <button onclick="setMode('day')" class="px-4 py-2 bg-yellow-400 rounded">Day Mode</button>
+    <button onclick="setMode('night')" class="px-4 py-2 bg-gray-800 text-white rounded">Night Mode</button>
+</div>
+
+<!-- Background Colors -->
+<h2 class="text-xl font-bold mb-3">Choose Background Color</h2>
+
+<div class="grid grid-cols-5 gap-3">
+
+    <div class="w-10 h-10 rounded cursor-pointer" style="background:#ffadad" onclick="setBG('#ffadad')"></div>
+    <div class="w-10 h-10 rounded cursor-pointer" style="background:#ffd6a5" onclick="setBG('#ffd6a5')"></div>
+    <div class="w-10 h-10 rounded cursor-pointer" style="background:#fdffb6" onclick="setBG('#fdffb6')"></div>
+    <div class="w-10 h-10 rounded cursor-pointer" style="background:#caffbf" onclick="setBG('#caffbf')"></div>
+    <div class="w-10 h-10 rounded cursor-pointer" style="background:#9bf6ff" onclick="setBG('#9bf6ff')"></div>
+
+    <div class="w-10 h-10 rounded cursor-pointer" style="background:#a0c4ff" onclick="setBG('#a0c4ff')"></div>
+    <div class="w-10 h-10 rounded cursor-pointer" style="background:#bdb2ff" onclick="setBG('#bdb2ff')"></div>
+    <div class="w-10 h-10 rounded cursor-pointer" style="background:#ffc6ff" onclick="setBG('#ffc6ff')"></div>
+    <div class="w-10 h-10 rounded cursor-pointer" style="background:#d0f4de" onclick="setBG('#d0f4de')"></div>
+    <div class="w-10 h-10 rounded cursor-pointer" style="background:#fdfcdc" onclick="setBG('#fdfcdc')"></div>
+
+    <div class="w-10 h-10 rounded cursor-pointer" style="background:#f9dcc4" onclick="setBG('#f9dcc4')"></div>
+    <div class="w-10 h-10 rounded cursor-pointer" style="background:#fec89a" onclick="setBG('#fec89a')"></div>
+    <div class="w-10 h-10 rounded cursor-pointer" style="background:#ffb5a7" onclick="setBG('#ffb5a7')"></div>
+    <div class="w-10 h-10 rounded cursor-pointer" style="background:#fcd5ce" onclick="setBG('#fcd5ce')"></div>
+    <div class="w-10 h-10 rounded cursor-pointer" style="background:#fae1dd" onclick="setBG('#fae1dd')"></div>
+
+    <div class="w-10 h-10 rounded cursor-pointer" style="background:#f8edeb" onclick="setBG('#f8edeb')"></div>
+    <div class="w-10 h-10 rounded cursor-pointer" style="background:#fcd5ce" onclick="setBG('#fcd5ce')"></div>
+    <div class="w-10 h-10 rounded cursor-pointer" style="background:#f8f9fa" onclick="setBG('#f8f9fa')"></div>
+    <div class="w-10 h-10 rounded cursor-pointer" style="background:#e9ecef" onclick="setBG('#e9ecef')"></div>
+    <div class="w-10 h-10 rounded cursor-pointer" style="background:#dee2e6" onclick="setBG('#dee2e6')"></div>
+
+</div>
+
+<!-- Reset -->
+<button onclick="resetTheme()" class="mt-6 px-4 py-2 bg-red-600 text-white rounded">
+    Reset Theme
+</button>
+
+<br><br>
+
+<a href="dashboard.html" class="px-4 py-2 bg-green-600 text-white rounded">
+    Back to Dashboard
+</a>
+
+<script>
+function setBG(color) {
+    document.getElementById("body").style.background = color;
+    localStorage.setItem("bgColor", color);
+}
+
+function setMode(mode) {
+    if (mode === "night") {
+        document.body.classList.add("bg-black", "text-white");
+        localStorage.setItem("mode", "night");
+    } else {
+        document.body.classList.remove("bg-black", "text-white");
+        localStorage.setItem("mode", "day");
+    }
+}
+
+function resetTheme() {
+    localStorage.clear();
+    location.reload();
+}
+
+// Load saved settings
+window.onload = function() {
+    let savedBG = localStorage.getItem("bgColor");
+    let savedMode = localStorage.getItem("mode");
+
+    if (savedBG) document.getElementById("body").style.background = savedBG;
+    if (savedMode === "night") document.body.classList.add("bg-black", "text-white");
+};
+</script>
+
+</body>
+</html>
